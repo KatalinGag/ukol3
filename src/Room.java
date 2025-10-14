@@ -15,8 +15,6 @@ public class Room {
         this.isSea = isSea;
     }
 
-    public Room() {
-    }
 
     public int getRoomNumber() {
         return roomNumber;

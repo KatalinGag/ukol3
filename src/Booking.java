@@ -15,12 +15,6 @@ public class Booking {
         this.bookingTo = bookingTo;
     }
 
-    public Booking(Room room, LocalDate bookingFrom, LocalDate bookingTo, List<Guest> guests) {
-        this.room = room;
-        this.bookingFrom = bookingFrom;
-        this.bookingTo = bookingTo;
-        this.guests = guests;
-    }
 
     public void addGuest(Guest guest) {
         guests.add(guest);
