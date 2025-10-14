@@ -1,15 +1,49 @@
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
+
 public class Main {
     public static void main(String[] args) {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        System.out.printf("Hello and welcome!");
+        // část hosté
+        Guest hostA = new Guest("Adéla", "Malíková", LocalDate.of(1993, 3, 13));
+        Guest hostJ = new Guest("Jan", "Dvořáček", LocalDate.of(1995, 5, 5));
+        hostJ.setDateOfBirth(LocalDate.of(1995, 4, 5));
+        System.out.println(hostJ.getFirstName() + " " + hostJ.getSurname() + " (" + hostJ.getDateOfBirth() + ")");
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            System.out.println("i = " + i);
+        // část pokoje, rovnou vytvorim seznam pokojů
+        List<Room> roomList = new ArrayList<>();
+        roomList.add(new Room(1, 1, new BigDecimal("1000"), true, true));
+        roomList.add(new Room(2, 1, new BigDecimal("1000"), true, true));
+        roomList.add(new Room(3, 3, new BigDecimal("2400"), false, true));
+
+        //část booking, zkusím seznam v seznamu
+        List<Booking> bookingList = new ArrayList<>();
+
+        Booking booking1 = new Booking(roomList.getFirst(), LocalDate.of(2021, 7, 19), LocalDate.of(2021, 7, 26));
+        booking1.addGuest(hostA);
+        bookingList.add(booking1);
+
+
+        Booking booking2 = new Booking(roomList.get(2), LocalDate.of(2021, 9, 1), LocalDate.of(2021, 9, 14));
+        booking2.addGuest(hostA);
+        booking2.addGuest(hostJ);
+        bookingList.add(booking2);
+
+        for ( Booking b : bookingList) {
+
+            //System.out.println(b.getRoom() + " " + b.getBookingFrom() + " " + b.getBookingTo() + " " + b.getGuests());
+            Room room = b.getRoom();
+            List<Guest> guestList = b.getGuests();
+
+            System.out.println("Pokoj č." + room.getRoomNumber() + " Počet lůžek " + room.getNumberOfBeds()
+                    + " Cena/noc " + room.getPrice() + "Kč " + " Balkón " + room.isBalcony()
+                    + " Výhled na moře " + room.isSea()
+                    + " Rezervace: "+ b.getBookingFrom() + " - " + b.getBookingTo());
+            for (Guest d : guestList) {
+                System.out.println("Host: " + d.getFirstName()+ " "+ d.getSurname() + " Dat.nar. " + d.getDateOfBirth());
+            }
         }
+
     }
 }
