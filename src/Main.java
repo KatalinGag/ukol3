@@ -32,6 +32,7 @@ public class Main {
 
         for ( Booking b : bookingList) {
 
+            //vraci ident. pokoje a hosta, ne cislo a jmeno
             //System.out.println(b.getRoom() + " " + b.getBookingFrom() + " " + b.getBookingTo() + " " + b.getGuests());
             Room room = b.getRoom();
             List<Guest> guestList = b.getGuests();
