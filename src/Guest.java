@@ -5,11 +5,17 @@ public class Guest {
     private String surname;
     private LocalDate dateOfBirth;
 
-    public Guest(String name, String surname, LocalDate dateOfBirth) {
+    public Guest(String name, String surname) {
         this.name = name;
         this.surname = surname;
+        this.dateOfBirth = LocalDate.of(2001, 1, 1);
+    }
+
+    public Guest(String name, String surname, LocalDate dateOfBirth) {
+        new Guest(name, surname);
         this.dateOfBirth = dateOfBirth;
     }
+
 
     public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
@@ -27,9 +33,4 @@ public class Guest {
         return dateOfBirth;
     }
 
-
-    @Override
-    public String toString() {
-        return "Host: " + name + " " + surname +  " Dat.nar. " + dateOfBirth;
-    }
 }
