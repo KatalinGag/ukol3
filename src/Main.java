@@ -9,7 +9,7 @@ public class Main {
         Guest hostA = new Guest("Adéla", "Malíková", LocalDate.of(1993, 3, 13));
         Guest hostJ = new Guest("Jan", "Dvořáček", LocalDate.of(1995, 5, 5));
         hostJ.setDateOfBirth(LocalDate.of(1995, 4, 5));
-        System.out.println(hostJ.getFirstName() + " " + hostJ.getSurname() + " (" + hostJ.getDateOfBirth() + ")");
+        System.out.println(hostJ.getName() + " " + hostJ.getSurname() + " (" + hostJ.getDateOfBirth() + ")");
 
         // část pokoje, rovnou vytvorim seznam pokojů
         List<Room> roomList = new ArrayList<>();
@@ -30,21 +30,24 @@ public class Main {
         booking2.addGuest(hostJ);
         bookingList.add(booking2);
 
-        for ( Booking b : bookingList) {
+        for ( Booking host : bookingList) {
 
             //vraci ident. pokoje a hosta, ne cislo a jmeno
-            //System.out.println(b.getRoom() + " " + b.getBookingFrom() + " " + b.getBookingTo() + " " + b.getGuests());
-            Room room = b.getRoom();
-            List<Guest> guestList = b.getGuests();
+            //System.out.println(b.getRoom() + " " + host.getBookingFrom() + " " + host.getBookingTo() + " " + host.getGuests());
+            Room room = host.getRoom();
+            List<Guest> guestList = host.getGuests();
 
             System.out.println("Pokoj č." + room.getRoomNumber() + " Počet lůžek " + room.getNumberOfBeds()
-                    + " Cena/noc " + room.getPrice() + "Kč " + " Balkón " + room.isBalcony()
+                    + " Cena/noc " + room.getPrice() + "Kč " + " Balkón " + room.isHasBalcony()
                     + " Výhled na moře " + room.isSea()
-                    + " Rezervace: "+ b.getBookingFrom() + " - " + b.getBookingTo());
-            for (Guest d : guestList) {
-                System.out.println("Host: " + d.getFirstName()+ " "+ d.getSurname() + " Dat.nar. " + d.getDateOfBirth());
+                    + " Rezervace: "+ host.getBookingFrom() + " - " + host.getBookingTo());
+
+            // nove pres override
+            //for (Guest d : guestList) {
+            //    System.out.println("Host: " + d.getName()+ " "+ d.getSurname() + " Dat.nar. " + d.getDateOfBirth());
+
+            guestList.forEach(System.out::println);
             }
         }
 
     }
-}

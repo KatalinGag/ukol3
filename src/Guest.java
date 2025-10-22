@@ -1,12 +1,12 @@
 import java.time.LocalDate;
 
 public class Guest {
-    private String firstName;
+    private String name;
     private String surname;
     private LocalDate dateOfBirth;
 
-    public Guest(String firstName, String surname, LocalDate dateOfBirth) {
-        this.firstName = firstName;
+    public Guest(String name, String surname, LocalDate dateOfBirth) {
+        this.name = name;
         this.surname = surname;
         this.dateOfBirth = dateOfBirth;
     }
@@ -15,8 +15,8 @@ public class Guest {
         this.dateOfBirth = dateOfBirth;
     }
 
-    public String getFirstName() {
-        return firstName;
+    public String getName() {
+        return name;
     }
 
     public String getSurname() {
@@ -28,5 +28,8 @@ public class Guest {
     }
 
 
-
+    @Override
+    public String toString() {
+        return "Host: " + name + " " + surname +  " Dat.nar. " + dateOfBirth;
+    }
 }

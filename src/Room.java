@@ -4,14 +4,14 @@ public class Room {
     private int roomNumber;
     private int numberOfBeds;
     private BigDecimal price;
-    private boolean isBalcony;
+    private boolean hasBalcony;
     private boolean isSea;
 
-    public Room(int roomNumber, int numberOfBeds, BigDecimal price, boolean isBalcony, boolean isSea) {
+    public Room(int roomNumber, int numberOfBeds, BigDecimal price, boolean hasBalcony, boolean isSea) {
         this.roomNumber = roomNumber;
         this.numberOfBeds = numberOfBeds;
         this.price = price;
-        this.isBalcony = isBalcony;
+        this.hasBalcony = hasBalcony;
         this.isSea = isSea;
     }
 
@@ -34,8 +34,8 @@ public class Room {
         return isSea;
     }
 
-    public boolean isBalcony() {
-        return isBalcony;
+    public boolean isHasBalcony() {
+        return hasBalcony;
     }
 
 }
