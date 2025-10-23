@@ -25,6 +25,30 @@ public class Booking {
         return questBooking;
     }
 
+    public Room getRoom() {
+        return room;
+    }
+
+    public void setRoom(Room room) {
+        this.room = room;
+    }
+
+    public LocalDate getBookingFrom() {
+        return bookingFrom;
+    }
+
+    public void setBookingFrom(LocalDate bookingFrom) {
+        this.bookingFrom = bookingFrom;
+    }
+
+    public LocalDate getBookingTo() {
+        return bookingTo;
+    }
+
+    public void setBookingTo(LocalDate bookingTo) {
+        this.bookingTo = bookingTo;
+    }
+
     public void setQuestBooking(Guest questBooking) {
         this.questBooking = questBooking;
     }

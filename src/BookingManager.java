@@ -6,6 +6,9 @@ import java.util.List;
 public class BookingManager {
     private List<Booking> bookings = new ArrayList<>();
 
+    public BookingManager(List<Booking> bookings) {
+        this.bookings = bookings;
+    }
 
     public List<Booking> getBookings() {
         return bookings;
@@ -33,6 +36,13 @@ public class BookingManager {
 
     public StayType getStayTypeBooking(int ind) {
            return getBooking(ind).getStayType();
+    }
+
+    public LocalDate getDateFromBooking(int ind) {
+        return getBooking(ind).getBookingFrom();
+    }
+    public LocalDate getDateToBooking(int ind) {
+        return getBooking(ind).getBookingTo();
     }
 
 
@@ -69,12 +79,12 @@ public class BookingManager {
         List<Booking> bookings1 = new ArrayList<>();
 
         if (bookings.size() < size) {
-            size = bookings.size();
+            size = bookings.size()+1;
         }
 
         for (Booking booking : bookings) {
 
-             if (count > size)  break;
+             if (count > size-1)  break;
 
              if (booking.getStayType()==StayType.rekreacni) {
                     bookings1.add(booking);
@@ -83,25 +93,12 @@ public class BookingManager {
                     else continue;
         }
         return bookings1;
-    }
-
-    public void printGuestStatistics(){
-        int count1 = 0;
-        int count2 = 0;
-        int count  = 0;
-
-        for (Booking booking : bookings) {
-            switch (booking.getGuestsCount())  {
-                case 1: count1++;break;
-                case 2: count2++;break;
-                default: count++;break;
-            }
-        }
-        System.out.println("Celkový počet rezervací s jedním hostem: "+count1);
-        System.out.println("Celkový počet rezervací se dvěma hosty: "+count2);
-        System.out.println("Celkový počet rezervací s více než dvěma hosty: "+count);
 
     }
+
+    private int getSize() {
+        return bookings.size();
+     }
 
 }
 
