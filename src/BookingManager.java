@@ -28,7 +28,7 @@ public class BookingManager {
 
     public void clearBookings() {
         // vymazani rezervaci
-        int count = bookings.size() - 1;
+        int count = bookings.size();
         while (count > 0) {
             bookings.removeFirst();
             count--;
@@ -46,7 +46,6 @@ public class BookingManager {
         return getBooking(ind).getBookingTo();
     }
 
-
     public int getNumberOfWorkingBookings() {
         // pocet pracovnich rezervaci
         int count = 0;
@@ -58,7 +57,6 @@ public class BookingManager {
         }
         return count;
     }
-
 
     public double getAverageGuests() {
         // prumer hostu na rezervaci
@@ -76,7 +74,6 @@ public class BookingManager {
             }
     }
 
-
     public List<Booking> getTopNHolidayBookings(int size) {
         // vyberL prnich size rezervaci do seznamu
         int count = 0;
@@ -88,10 +85,11 @@ public class BookingManager {
 
         for (Booking booking : bookings) {
 
-             if (count > size-1)  { break; }
-                 else if (booking.getStayType()==StayType.rekreacni) {
-                    bookings1.add(booking);
-                    count++;
+             if (count < size)  {
+                 if (booking.getStayType()==StayType.rekreacni) {
+                     bookings1.add(booking);
+                     count++;
+                 }
              }
         }
         return bookings1;
@@ -103,16 +101,21 @@ public class BookingManager {
         int count2 = 0;
         int count  = 0;
 
-        switch (bookings.size()) {
-            case 1: count1++; break;
-            case 2: count2++; break;
-            default: count++; break;
+        for (Booking booking : bookings) {
+            switch (booking.getGuestsCount()) {
+               case 1: count1++; break;
+               case 2: count2++; break;
+               default: count++; break;
+            }
         }
+        System.out.println("Celkový počet rezervací s jedním hostem: "+count1);
+        System.out.println("Celkový počet rezervací se dvěma hosty: "+count2);
+        System.out.println("Celkový celkový počet rezervací s více než dvěma hosty: "+count);
 
-        System.out.println("Celkový počet rezervací s jedním hostem"+count1);
-        System.out.println("Celkový počet rezervací se dvěma hosty"+count2);
-        System.out.println("Celkový celkový počet rezervací s více než dvěma hosty"+count);
+    }
 
+    public int getSize() {
+        return bookings.size();
     }
 
 }

@@ -2,34 +2,53 @@ import javax.naming.CompositeName;
 import java.awt.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Main {
     public static void main(String[] args) {
+        int POCET_REKREACI = 5; //pocet rekreaci pro vypis
 
-        List<Booking> bookingList = new ArrayList<>(mujpokus());
+        List<Booking> bookingList = new ArrayList<>((fillBookings()));
         BookingManager manager = new BookingManager(bookingList);
 
-        System.out.println("Počet rezervací:" +bookingList.size());
 
-        for (int i = 0; i < bookingList.size(); i++) {
-            System.out.print("manager.getStayTypeBooking(i):" + manager.getStayTypeBooking(i));
+        System.out.println("Počet rezervací: " +bookingList.size());
 
-            System.out.println(" Od:"+manager.getDateFromBooking(i)+ " Do: " + manager.getDateToBooking(i));
-        }
         System.out.println("Celkový počet pracovních rezervací: "+manager.getNumberOfWorkingBookings());
 
         System.out.println("Průměrný počet hostů na rezervaci: "+manager.getAverageGuests());
 
+        System.out.println(" ");
         System.out.println("Statistiky hostů: ");
+        manager.printGuestStatistics();
+        System.out.println(" ");
 
-        System.out.println("Tisk prvních 15 rezervací" +manager.getTopNHolidayBookings(15));
 
+        System.out.println("Výpis prvních "+ POCET_REKREACI +" rezervací typu rekreace: ") ;
+        List<Booking> bookingList1 = new ArrayList<>(manager.getTopNHolidayBookings(POCET_REKREACI));
+        if (POCET_REKREACI>bookingList1.size()) {
+            System.out.println("Bylo nalezeno jen "+ bookingList1.size()+ " rezervací typu rekreace.");
+        }
+        for (Booking booking:bookingList1) {
+            booking.getFormattedSummary();
+        }
 
+        System.out.println("Výpis všech rezervací: ");
+        for (int i = 0; i< manager.getSize(); i++) {
+            manager.getBooking(i).getFormattedSummaryLong();
+        }
+
+        System.out.println("Smazání a výpis všech rezervací: ");
+        manager.clearBookings();
+        for (int i = 0; i< manager.getSize(); i++) {
+            manager.getBooking(i).getFormattedSummaryLong();
+        }
     }
 
-        public static List<Booking> mujpokus() {
+
+        public static List<Booking> fillBookings() {
 
             StayType pracovni = StayType.pracovni;
             StayType rekreacni = StayType.rekreacni;
@@ -75,8 +94,8 @@ public class Main {
             LocalDate date_od = LocalDate.of(2023, 8, 1);
             LocalDate date_do = date_od.plusDays(1);
 
-            while (date_do.isBefore(LocalDate.of(2023, 9, 1))) {
-                bookingList.add(new Booking(room2, host2, date_od, date_do, rekreacni, guestList4));
+            while (date_do.isBefore(LocalDate.of(2023, 8, 21))) {
+                bookingList.add(new Booking(room2, host3, date_od, date_do, rekreacni, guestList4));
                 date_od = date_do.plusDays(1);
                 date_do = date_od.plusDays(1);
             }

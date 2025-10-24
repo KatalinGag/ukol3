@@ -1,30 +1,33 @@
 import java.math.BigDecimal;
-import java.math.BigInteger;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
 public class Booking {
     private Room room;
-    private Guest questBooking;
+    private Guest booker;
     private LocalDate bookingFrom;
     private LocalDate bookingTo;
     private StayType stayType;
     private List<Guest> guests = new ArrayList<>();
 
 
-    public Booking(Room room, Guest questBooking, LocalDate bookingFrom, LocalDate bookingTo, StayType stayType, List<Guest> guests) {
+   // DateTimeFormatter mujFormatovac = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+
+    public Booking(Room room, Guest booker, LocalDate bookingFrom, LocalDate bookingTo, StayType stayType, List<Guest> guests) {
         this.room = room;
-        this.questBooking = questBooking;
+        this.booker = booker;
         this.bookingFrom = bookingFrom;
         this.bookingTo = bookingTo;
         this.stayType = stayType;
         this.guests = guests;
     }
 
-    public Guest getQuestBooking() {
-        return questBooking;
+
+    public Guest getBooker() {
+        return booker;
     }
 
     public Room getRoom() {
@@ -51,8 +54,8 @@ public class Booking {
         this.bookingTo = bookingTo;
     }
 
-    public void setQuestBooking(Guest questBooking) {
-        this.questBooking = questBooking;
+    public void setBooker(Guest booker) {
+        this.booker = booker;
     }
 
     public StayType getStayType() {
@@ -75,13 +78,14 @@ public class Booking {
         guests.add(guest);
     }
 
+    // pocet hostu na rezervaci
     public int getGuestsCount() {
-        return this.guests.size();
+        return guests.size();
     }
 
     public int getBookingLength() {
         // počet nocí pro danou rezervaci
-        long lengthLong = ChronoUnit.DAYS.between(this.bookingFrom, this.bookingTo);
+        long lengthLong = ChronoUnit.DAYS.between(bookingFrom, bookingTo);
         // hodnotu typu long prevedu na int
         int  length = (int) lengthLong + 1;
         return length;
@@ -90,14 +94,42 @@ public class Booking {
     public BigDecimal getTotalPrice() {
         // cena rezervace, pocet dni * cena za noc
         // prevedu int na decimal
-        BigDecimal length = BigDecimal.valueOf(this.getBookingLength());
+        BigDecimal length = BigDecimal.valueOf(getBookingLength());
         // nasobeni pomoci multiply, * pro Bigdecimal nefunguje
-        BigDecimal totalPrice = this.room.getPrice().multiply(length);
+        BigDecimal totalPrice = room.getPrice().multiply(length);
         return totalPrice;
     }
 
-    public void
+    public String getPrintFormat(char typ) {
+        // priprava vypisu
+        DateTimeFormatter mujFormatovac = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        String printString = bookingFrom.format(mujFormatovac) + " až " + bookingTo.format(mujFormatovac)
+                + ": " + booker.toString()
+                + " [ " + getGuestsCount() + ", " + room.decodeIsSea() + " ]"
+                + " za " + getTotalPrice() + " Kč";
+        if (typ == 'L') {
+            printString = printString + ("  ( balkon:  "+ room.decodeHasBalcony()
+                    + ", pobyt: " +stayType.name()
+                    + ", počet lůžek: " + room.getNumberOfBeds()
+                    + " )");
+            }
 
+        return printString;
+    }
+
+    public void getFormattedSummary() {
+        // priprava vypisu
+
+        System.out.println(getPrintFormat(' '));
+    }
+
+    public void getFormattedSummaryLong() {
+        // priprava vypisu dopl.
+        System.out.println(getPrintFormat('L'));
+
+    }
 
 
 }
+
+

@@ -54,4 +54,23 @@ public class Room {
     public void setSea(boolean sea) {
         isSea = sea;
     }
+
+    public String decodeIsSea() {
+        String hodnota = "Ne";
+        if (isSea == true) {
+            hodnota = "Ano";
+        }
+        return hodnota;
+    }
+
+    public String decodeHasBalcony() {
+        String hodnota = "Ne";
+        if (isSea == true) {
+            hodnota = "Ano";
+        }
+        return hodnota;
+    }
+
+
+
 }

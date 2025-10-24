@@ -1,4 +1,5 @@
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class Guest {
     private String name;
@@ -32,4 +33,10 @@ public class Guest {
         return dateOfBirth;
     }
 
+    @Override
+    public String toString() {
+        DateTimeFormatter mujFormatovac = DateTimeFormatter.ofPattern("dd.MM.yyyy");
+        String guestTisk = name + " " + surname + " "  + dateOfBirth.format(mujFormatovac);
+        return guestTisk;
+    }
 }
