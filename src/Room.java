@@ -15,27 +15,43 @@ public class Room {
         this.isSea = isSea;
     }
 
-
     public int getRoomNumber() {
         return roomNumber;
     }
 
+    public void setRoomNumber(int roomNumber) {
+        this.roomNumber = roomNumber;
+    }
 
     public int getNumberOfBeds() {
         return numberOfBeds;
     }
 
+    public void setNumberOfBeds(int numberOfBeds) {
+        this.numberOfBeds = numberOfBeds;
+    }
 
     public BigDecimal getPrice() {
         return price;
     }
 
-    public boolean isSea() {
-        return isSea;
+    public void setPrice(BigDecimal price) {
+        this.price = price;
     }
 
     public boolean isHasBalcony() {
         return hasBalcony;
     }
 
+    public void setHasBalcony(boolean hasBalcony) {
+        this.hasBalcony = hasBalcony;
+    }
+
+    public boolean isSea() {
+        return isSea;
+    }
+
+    public void setSea(boolean sea) {
+        isSea = sea;
+    }
 }

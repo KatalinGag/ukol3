@@ -27,6 +27,7 @@ public class BookingManager {
     }
 
     public void clearBookings() {
+        // vymazani rezervaci
         int count = bookings.size() - 1;
         while (count > 0) {
             bookings.removeFirst();
@@ -47,6 +48,7 @@ public class BookingManager {
 
 
     public int getNumberOfWorkingBookings() {
+        // pocet pracovnich rezervaci
         int count = 0;
         int size  = bookings.size();
 
@@ -59,6 +61,7 @@ public class BookingManager {
 
 
     public double getAverageGuests() {
+        // prumer hostu na rezervaci
         int count= 0;
         for (Booking booking : bookings) {
             count += booking.getGuestsCount();
@@ -75,30 +78,42 @@ public class BookingManager {
 
 
     public List<Booking> getTopNHolidayBookings(int size) {
+        // vyberL prnich size rezervaci do seznamu
         int count = 0;
         List<Booking> bookings1 = new ArrayList<>();
 
         if (bookings.size() < size) {
-            size = bookings.size()+1;
+            size = bookings.size();
         }
 
         for (Booking booking : bookings) {
 
-             if (count > size-1)  break;
-
-             if (booking.getStayType()==StayType.rekreacni) {
+             if (count > size-1)  { break; }
+                 else if (booking.getStayType()==StayType.rekreacni) {
                     bookings1.add(booking);
                     count++;
              }
-                    else continue;
         }
         return bookings1;
 
     }
 
-    private int getSize() {
-        return bookings.size();
-     }
+    public void printGuestStatistics() {
+        int count1 = 0;
+        int count2 = 0;
+        int count  = 0;
+
+        switch (bookings.size()) {
+            case 1: count1++; break;
+            case 2: count2++; break;
+            default: count++; break;
+        }
+
+        System.out.println("Celkový počet rezervací s jedním hostem"+count1);
+        System.out.println("Celkový počet rezervací se dvěma hosty"+count2);
+        System.out.println("Celkový celkový počet rezervací s více než dvěma hosty"+count);
+
+    }
 
 }
 

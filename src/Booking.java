@@ -1,5 +1,7 @@
 import java.math.BigDecimal;
+import java.math.BigInteger;
 import java.time.LocalDate;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -77,6 +79,24 @@ public class Booking {
         return this.guests.size();
     }
 
+    public int getBookingLength() {
+        // počet nocí pro danou rezervaci
+        long lengthLong = ChronoUnit.DAYS.between(this.bookingFrom, this.bookingTo);
+        // hodnotu typu long prevedu na int
+        int  length = (int) lengthLong + 1;
+        return length;
+    }
+
+    public BigDecimal getTotalPrice() {
+        // cena rezervace, pocet dni * cena za noc
+        // prevedu int na decimal
+        BigDecimal length = BigDecimal.valueOf(this.getBookingLength());
+        // nasobeni pomoci multiply, * pro Bigdecimal nefunguje
+        BigDecimal totalPrice = this.room.getPrice().multiply(length);
+        return totalPrice;
+    }
+
+    public void
 
 
 
