@@ -100,32 +100,29 @@ public class Booking {
         return totalPrice;
     }
 
-    public String getPrintFormat(char typ) {
+    public String getPrintFormat() {
         // priprava vypisu
         DateTimeFormatter mujFormatovac = DateTimeFormatter.ofPattern("dd.MM.yyyy");
         String printString = bookingFrom.format(mujFormatovac) + " až " + bookingTo.format(mujFormatovac)
                 + ": " + booker.toString()
                 + " [ " + getGuestsCount() + ", " + room.decodeIsSea() + " ]"
                 + " za " + getTotalPrice() + " Kč";
-        if (typ == 'L') {
-            printString = printString + ("  ( balkon:  "+ room.decodeHasBalcony()
-                    + ", pobyt: " +stayType.name()
-                    + ", počet lůžek: " + room.getNumberOfBeds()
-                    + " )");
-            }
-
         return printString;
     }
 
     public void getFormattedSummary() {
-        // priprava vypisu
-
-        System.out.println(getPrintFormat(' '));
+        System.out.println(getPrintFormat());
     }
 
     public void getFormattedSummaryLong() {
         // priprava vypisu dopl.
-        System.out.println(getPrintFormat('L'));
+        System.out.println( getPrintFormat() +"  ( balkon:  "+ room.decodeHasBalcony()
+                + ", pobyt: " +stayType.name()
+                + ", počet lůžek: " + room.getNumberOfBeds()
+                + " )");
+        for (Guest guest : guests) {
+            System.out.println(" Host: " + guest.toString());
+        }
 
     }
 

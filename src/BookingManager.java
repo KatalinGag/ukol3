@@ -110,7 +110,7 @@ public class BookingManager {
         }
         System.out.println("Celkový počet rezervací s jedním hostem: "+count1);
         System.out.println("Celkový počet rezervací se dvěma hosty: "+count2);
-        System.out.println("Celkový celkový počet rezervací s více než dvěma hosty: "+count);
+        System.out.println("Celkový počet rezervací s více než dvěma hosty: "+count);
 
     }
 

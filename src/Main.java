@@ -20,13 +20,11 @@ public class Main {
 
         System.out.println("Průměrný počet hostů na rezervaci: "+manager.getAverageGuests());
 
-        System.out.println(" ");
-        System.out.println("Statistiky hostů: ");
+        System.out.println("\nStatistiky hostů: ");
         manager.printGuestStatistics();
-        System.out.println(" ");
 
 
-        System.out.println("Výpis prvních "+ POCET_REKREACI +" rezervací typu rekreace: ") ;
+        System.out.println("\nVýpis prvních "+ POCET_REKREACI +" rezervací typu rekreace: ") ;
         List<Booking> bookingList1 = new ArrayList<>(manager.getTopNHolidayBookings(POCET_REKREACI));
         if (POCET_REKREACI>bookingList1.size()) {
             System.out.println("Bylo nalezeno jen "+ bookingList1.size()+ " rezervací typu rekreace.");
@@ -35,12 +33,12 @@ public class Main {
             booking.getFormattedSummary();
         }
 
-        System.out.println("Výpis všech rezervací: ");
+        System.out.println("\nVýpis všech rezervací: ");
         for (int i = 0; i< manager.getSize(); i++) {
             manager.getBooking(i).getFormattedSummaryLong();
         }
 
-        System.out.println("Smazání a výpis všech rezervací: ");
+        System.out.println("\nSmazání a výpis všech rezervací: ");
         manager.clearBookings();
         for (int i = 0; i< manager.getSize(); i++) {
             manager.getBooking(i).getFormattedSummaryLong();
