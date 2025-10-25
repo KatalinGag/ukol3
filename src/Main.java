@@ -67,7 +67,6 @@ public class Main {
             List<Guest> guestList4 = new ArrayList<>();
             guestList4.add(host4);
 
-
             // část pokoje
             Room room1 = new Room(1, 1, new BigDecimal("1000"), true, true);
             Room room2 = new Room(2, 1, new BigDecimal("1000"), true, true);
